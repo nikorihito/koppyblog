@@ -127,7 +127,7 @@
 
     <div class="info">
       手数: <span id="moves">0</span>
-      ／ そろった数: <span id="matchedCount">0</span> / 8
+      ／ そろった数: <span id="matchedCount">0</span> / <span id="totalPairs">10</span>
     </div>
 
     <div class="board" id="board"></div>
@@ -149,9 +149,12 @@
       "ニコリヒト.png",
       "ノリノリヒト.png",
       "バタバタ君.png",
-      "モノクロ君.png"
+      "モノクロ君.png",
+      "ピタピタ君.webp",
+      "ビリビリヒト.webp"
     ];
 
+    document.getElementById("totalPairs").textContent = imageFiles.length;
     const board = document.getElementById("board");
     const movesEl = document.getElementById("moves");
     const matchedCountEl = document.getElementById("matchedCount");
@@ -162,6 +165,7 @@
     let moves = 0;
     let matchedPairs = 0;
     let lockBoard = false;
+    let gameGeneration = 0;
 
     function shuffle(array) {
       const arr = [...array];
@@ -173,6 +177,7 @@
     }
 
     function createGame() {
+      gameGeneration++;
       const pairImages = shuffle([...imageFiles, ...imageFiles]);
       board.innerHTML = "";
       openedCards = [];
@@ -233,7 +238,9 @@
         }
       } else {
         lockBoard = true;
+        const generation = gameGeneration;
         setTimeout(() => {
+          if (generation !== gameGeneration) return;
           first.classList.remove("open");
           second.classList.remove("open");
           openedCards = [];
